@@ -10,6 +10,7 @@ const instrumentSans = Instrument_Sans({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  preload: false, // first used below the hero
   variable: "--font-jetbrains-mono",
 });
 
@@ -25,11 +26,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${instrumentSans.variable} ${jetbrainsMono.variable} motion-safe:scroll-smooth`}
-    >
-      <body>{children}</body>
+    <html lang="en" className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}>
+      <body id="top">{children}</body>
     </html>
   );
 }

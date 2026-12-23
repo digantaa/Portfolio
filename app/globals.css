@@ -26,6 +26,10 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
+
+  a {
+    scroll-margin: 0.5rem; /* keeps the whole focus ring on screen while tabbing */
+  }
 }
 
 /* Labels and dates on the left, content on the right. Stacks on small screens. */

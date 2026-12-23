@@ -43,7 +43,7 @@ export function ProjectLinks({ project, links }: { project: string; links: Links
   ];
 
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1">
+    <ul className="flex flex-wrap gap-x-4 gap-y-2">
       {entries.map(({ label, href }) => {
         if (!href) return null;
         return (
@@ -51,7 +51,7 @@ export function ProjectLinks({ project, links }: { project: string; links: Links
             {isTodo(href) ? (
               <span className="todo">TODO: {label}</span>
             ) : (
-              <a href={href} className="link">
+              <a href={href} className="link -my-1 inline-block py-1">
                 {label}
                 <span className="sr-only"> for {project}</span>
               </a>
