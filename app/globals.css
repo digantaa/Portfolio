@@ -1,9 +1,7 @@
 @import "tailwindcss";
 
-/* Light only. Nothing sets .dark, so dark: utilities in the old components stay off. */
-@custom-variant dark (&:is(.dark *));
-
 @theme {
+  --color-*: initial; /* drop Tailwind's palette so nothing off-palette can slip in */
   --color-paper: #faf9f6; /* page background */
   --color-surface: #ffffff; /* raised areas */
   --color-ink: #141413; /* main text */
@@ -21,11 +19,62 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-paper font-sans text-[1.0625rem] leading-relaxed text-ink antialiased;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+  }
+}
+
+/* Labels and dates on the left, content on the right. Stacks on small screens. */
+@utility rail {
+  @variant md {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+}
+
+@utility link {
+  text-decoration: underline 1px var(--color-muted);
+  text-underline-offset: 0.25em;
+  transition:
+    color 150ms ease-out,
+    text-decoration-color 150ms ease-out;
+
+  &:hover,
+  &:active {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+/* Marks content still missing from data/portfolio.ts. */
+@utility todo {
+  padding: 0.125rem 0.375rem;
+  border: 1px dashed var(--color-muted);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.9;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The one page-load reveal. --step staggers it down the hero. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: reveal 450ms ease-out both;
+    animation-delay: calc(var(--step, 0) * 70ms);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
   }
 }

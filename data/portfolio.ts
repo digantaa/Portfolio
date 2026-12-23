@@ -61,7 +61,7 @@ export const profile = {
   name: "Diganta Singh Panwar",
   role: "Full-Stack Developer",
   intro:
-    "I build web apps with React, Next.js and Node.js, and games in Unity. I'm a Junior Web Developer at Crobstacle, with a B.Tech in Computer Science (2025).",
+    "I build web apps with React, Next.js and Node.js, and games in Unity. I’m a Junior Web Developer at Crobstacle, with a B.Tech in Computer Science (2025).",
   email: "digantapanwar105@gmail.com",
   siteUrl: "https://diganta-portfolio.vercel.app",
   resumeUrl: "/Diganta-singh-panwar-resume.pdf",
@@ -75,7 +75,7 @@ export const featuredProjects: ThreeOrFour<FeaturedProject> = [
     title: "Beyond Words",
     year: "TODO",
     summary:
-      "A full-stack web app that uses AI speech recognition to support speech fluency and people who stammer.",
+      "A full-stack web app for speech fluency and stammering support, built around AI speech recognition.",
     role: "TODO: Your part in it, such as solo build or frontend in a team of 3",
     status: "TODO",
     stack: ["Next.js", "FastAPI", "Groq Whisper", "Prisma"],
@@ -93,7 +93,7 @@ export const featuredProjects: ThreeOrFour<FeaturedProject> = [
           why: "TODO: What that split made easier",
         },
       ],
-      outcome: "TODO: What works today, and what doesn't yet?",
+      outcome: "TODO: What works today, and what doesn’t yet?",
     },
   },
   {
@@ -133,7 +133,7 @@ export const featuredProjects: ThreeOrFour<FeaturedProject> = [
     cover: "TODO",
     caseStudy: {
       problem:
-        "When two people edit the same note, each needs to see the other's changes straight away, and a dropped connection shouldn't cost anyone their work.",
+        "When two people edit the same note, each needs to see the other’s changes straight away, and a dropped connection shouldn’t cost anyone their work.",
       decisions: [
         {
           choice: "One Socket.IO room per note",
@@ -141,7 +141,7 @@ export const featuredProjects: ThreeOrFour<FeaturedProject> = [
         },
         {
           choice: "Autosave over HTTP as well as the socket",
-          why: "Six seconds after the last change, the note is saved with a normal request, so a dropped socket doesn't lose it.",
+          why: "Six seconds after the last change, the note is saved with a normal request, so a dropped socket doesn’t lose it.",
         },
         {
           choice: "Up to 50 past versions stored with each note",
@@ -149,7 +149,7 @@ export const featuredProjects: ThreeOrFour<FeaturedProject> = [
         },
       ],
       outcome:
-        "You can create a note, share its link, edit it together and restore a recent version. Two limits remain. Every keystroke saves a version, so the history doesn't reach back far. Each change also sends the whole text, so people typing at the same moment can overwrite each other.",
+        "You can create a note, share its link, edit it together and restore a recent version. Two limits remain. Every keystroke saves a version, so the history doesn’t reach back far. Each change also sends the whole text, so people typing at the same moment can overwrite each other.",
     },
   },
 ];
@@ -249,7 +249,7 @@ export const experience: readonly ExperienceEntry[] = [
     kind: "work",
     org: "Crobstacle",
     role: "Junior Web Developer",
-    period: "TODO: Start month to present",
+    period: "TODO: Dates",
     stack: ["MERN", "PERN", "Next.js", "React Native", "Unity"],
     points: [
       "TODO: Something you shipped, and what changed because of it",

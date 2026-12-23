@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${instrumentSans.variable} ${jetbrainsMono.variable} motion-safe:scroll-smooth`}
     >
-      <body className="overflow-x-hidden leading-8">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
