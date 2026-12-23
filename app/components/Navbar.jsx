@@ -6,7 +6,7 @@ import { useTheme } from "../context/ThemeContext";
 const Navbar = () => {
   const [isScroll, setIsScroll] = useState(false);
   const sideMenuRef = useRef();
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
 
   const openMenu = () => {
     sideMenuRef.current.style.transform = "translateX(-16rem)";
@@ -113,19 +113,6 @@ const Navbar = () => {
 
         {/* Right side buttons */}
         <div className="flex items-center gap-4">
-          <button
-            onClick={toggleTheme}
-            className="transition-transform hover:scale-110"
-          >
-            <Image
-              src={isDark ? assets.sun_icon : assets.moon_icon}
-              alt="Theme toggle"
-              width={24}
-              height={24}
-              className="w-6"
-            />
-          </button>
-
           <a
             href="#contact"
             className="hidden lg:flex items-center gap-3 px-10 py-2.5 border border-gray-500 dark:border-gray-400 rounded-full ml-4"
