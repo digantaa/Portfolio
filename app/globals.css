@@ -1,19 +1,52 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --tile: #f0f0f0;
+  --ink: #0a0a0a;
+  --muted: #636363;
+  --line: #e5e5e5;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #0a0a0a;
+  --surface: #141414;
+  --tile: #262626;
+  --ink: #fafafa;
+  --muted: #a3a3a3;
+  --line: #272727;
+}
+
 @theme {
   --color-*: initial; /* drop Tailwind's palette so nothing off-palette can slip in */
-  --color-paper: #faf9f6; /* page background */
-  --color-surface: #ffffff; /* raised areas */
-  --color-ink: #141413; /* main text */
-  --color-muted: #5c5c59; /* secondary text */
-  --color-line: #e5e4df; /* hairline borders */
-  --color-accent: #0f766e; /* active links, focus rings and status dots only */
+  --color-paper: var(--paper); /* page background */
+  --color-surface: var(--surface); /* cards and fields */
+  --color-tile: var(--tile); /* icon tiles and tags */
+  --color-ink: var(--ink); /* main text, active links, focus rings */
+  --color-muted: var(--muted); /* secondary text */
+  --color-line: var(--line); /* hairline borders */
+  --color-logo-light: #ffffff; /* behind project logos, the same in both themes */
+  --color-logo-dark: #141414;
+
+  --shadow-*: initial;
+  --shadow-lift: 0 8px 24px rgb(0 0 0 / 0.1);
 
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace; /* dates, stack tags, indices */
 }
 
 @layer base {
+  html {
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
   * {
     @apply border-line;
   }
@@ -23,42 +56,102 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 
-  a {
-    scroll-margin: 0.5rem; /* keeps the whole focus ring on screen while tabbing */
+  /* Page regions take focus so keyboard users continue from there, but show no ring. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+
+  /* Next.js focuses main on each new page. This keeps the page at the very top when it does. */
+  main {
+    scroll-margin-top: 5rem;
+  }
+
+  /* While tabbing, stop below the sticky header and keep the whole focus ring on screen. */
+  :is(main, footer) :is(a, button, input, textarea) {
+    scroll-margin: 5rem 0.5rem 0.5rem;
   }
 }
 
-/* Labels and dates on the left, content on the right. Stacks on small screens. */
-@utility rail {
-  @variant md {
-    display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    column-gap: 2.5rem;
-  }
+/* The page column. */
+@utility wrap {
+  @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+}
+
+@utility card {
+  @apply rounded-2xl border bg-surface;
+}
+
+/* A card that is itself a link. */
+@utility card-link {
+  @apply card transition-[translate,border-color,box-shadow] duration-200 ease-out hover:border-muted/60 hover:shadow-lift motion-safe:hover:-translate-y-0.5;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2 text-base font-medium whitespace-nowrap transition-[background-color,border-color] duration-150 ease-out;
+}
+
+@utility btn-solid {
+  @apply border-ink bg-ink text-paper hover:border-ink/80 hover:bg-ink/80;
+}
+
+@utility btn-outline {
+  @apply border-muted/40 bg-surface hover:border-ink;
+}
+
+/* Icon-only header buttons. */
+@utility icon-btn {
+  @apply grid size-9 place-items-center rounded-full transition-[background-color] duration-150 ease-out hover:bg-tile;
 }
 
 @utility link {
   text-decoration: underline 1px var(--color-muted);
   text-underline-offset: 0.25em;
-  transition:
-    color 150ms ease-out,
-    text-decoration-color 150ms ease-out;
+  transition: text-decoration-color 150ms ease-out;
 
   &:hover,
   &:active {
-    color: var(--color-accent);
-    text-decoration-color: var(--color-accent);
+    text-decoration-color: var(--color-ink);
   }
+}
+
+/* Faint squares, behind the hero and inside empty cover frames. */
+@utility grid-lines {
+  --square: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  background-image:
+    linear-gradient(to right, var(--square) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--square) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+
+/* A soft neutral light in a corner. Hero and contact only. */
+@utility glow {
+  position: absolute;
+  z-index: -10;
+  width: 40rem;
+  height: 40rem;
+  max-height: 100%; /* so the section never cuts it off with a hard edge */
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-ink) 10%, transparent),
+    transparent
+  );
+}
+
+/* Text fading from ink towards muted. Titles only; set the direction with bg-linear-to-*. */
+@utility fade-text {
+  @apply bg-clip-text text-transparent from-ink to-muted;
 }
 
 /* Marks content still missing from data/portfolio.ts. */
 @utility todo {
   padding: 0.125rem 0.375rem;
   border: 1px dashed var(--color-muted);
+  border-radius: 0.25rem;
   color: var(--color-muted);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -68,11 +161,35 @@
   box-decoration-break: clone;
 }
 
+/* The crossfade between themes, started by ThemeToggle. */
+::view-transition {
+  pointer-events: none; /* the page stays clickable during the fade */
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: ease-in-out;
+}
+
 /* The one page-load reveal. --step staggers it down the hero. */
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
     animation: reveal 450ms ease-out both;
     animation-delay: calc(var(--step, 0) * 70ms);
+  }
+}
+
+/* Each page fades in, so moving between pages isn't a hard cut. */
+@utility page-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: page-fade 250ms ease-out;
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
   }
 }
 

@@ -1,14 +1,35 @@
 import type { StaticImageData } from "next/image";
+import alyaLogo from "@/public/logos/alya.webp";
+import ashwamedhaLogo from "@/public/logos/ashwamedha.webp";
+import beyondWordsLogo from "@/public/logos/beyond-words.webp";
+import crobstacleLogo from "@/public/logos/crobstacle.webp";
+import dreamsRealtyLogo from "@/public/logos/dreams-realty.webp";
+import arnhemLogo from "@/public/logos/made-in-arnhem-land.webp";
+import richInternationalLogo from "@/public/logos/rich-learning-international.webp";
+import richLearningLogo from "@/public/logos/rich-learning.webp";
+import richMelheimLogo from "@/public/logos/rich-melheim.webp";
+import outdoors from "@/public/photos/diganta-outdoors.webp";
+import tea from "@/public/photos/diganta-tea.webp";
+import alyaCover from "@/public/projects/alya.webp";
+import ashwamedhaCover from "@/public/projects/ashwamedha.webp";
+import beyondWordsCover from "@/public/projects/beyond-words.webp";
+import cityCover from "@/public/projects/city-of-six-towers.webp";
+import crobstacleCover from "@/public/projects/crobstacle.webp";
+import dreamsRealtyCover from "@/public/projects/dreams-realty.webp";
+import arnhemCover from "@/public/projects/made-in-arnhem-land.webp";
+import richLearningCover from "@/public/projects/rich-learning.webp";
 
 /**
- * All of the page's content lives in this file.
+ * All of the site's content lives in this file. It follows the résumé in
+ * public/, so update both together.
  *
- * Anything still missing is marked TODO and shows on the page as a visible
+ * Anything still missing is marked TODO and shows on the site as a visible
  * placeholder, so search this file for TODO before you publish.
  *
- * To add a screenshot: save it in public/work/, import it at the top of this
- * file, then replace `cover: "TODO"` with
- * `cover: { src: theImport, alt: "What the screenshot shows" }`.
+ * To add a project: add an entry to `projects`. Its card, its page at
+ * /projects/[slug] and the filter tabs are built from it. Save its screenshot in
+ * public/projects/ and its logo in public/logos/, and import both above.
+ * Covers are cropped to 16:10, keeping the top.
  */
 export type Todo = "TODO" | `TODO: ${string}`;
 
@@ -17,119 +38,324 @@ export const isTodo = (value: unknown): value is Todo =>
 
 type Url = `https://${string}`;
 
+/** Filter tabs on the projects page. A tab shows once a project uses it. */
+export const categories = {
+  professional: "Professional",
+  personal: "Personal",
+} as const;
+
+export type Category = keyof typeof categories;
+
 export interface ProjectLinks {
   live?: Url | Todo;
   repo?: Url | Todo;
 }
 
-interface ProjectBase {
-  slug: string; // page anchor now, /work/[slug] later if you want it
-  title: string;
-  year: number | Todo;
-  stack: string[];
-  links: ProjectLinks;
+export interface Logo {
+  src: StaticImageData;
+  on: "light" | "dark"; // the background the logo was drawn for
 }
 
-export interface FeaturedProject extends ProjectBase {
+export interface Project {
+  slug: string; // the project's page is /projects/[slug]
+  title: string;
+  category: Category;
+  featured?: boolean; // also shown on the home page
   summary: string; // one sentence: what it is and who it's for
-  role: string; // "Solo build", "Frontend, team of 3"
-  status: "live" | "in-progress" | "offline" | Todo; // status dot
+  role: string;
+  company?: string;
+  year?: number;
+  stack: string[];
+  sites: { label: string; href: Url | Todo }[];
+  note?: string; // anything a visitor should know before opening the site
+  logos: Logo[];
   cover: { src: StaticImageData; alt: string } | Todo;
-  caseStudy: {
+  contributions?: string[]; // what you did, from the résumé
+  caseStudy?: {
     problem: string;
     decisions: { choice: string; why: string }[];
     outcome: string; // what shipped, no invented metrics
   };
 }
 
-export interface ArchiveProject extends ProjectBase {
+export interface ArchiveProject {
+  slug: string;
+  title: string;
+  year: number | Todo;
   type: string; // "Web app", "Console app"
+  stack: string[];
+  links: ProjectLinks;
 }
 
 export interface ExperienceEntry {
   kind: "work" | "education";
   org: string;
   role: string; // job title or degree
-  period: string; // "Jul–Aug 2023", "2025"
-  stack?: string[];
+  period?: string; // "Feb–Jul 2026", "2021–2025"
   points?: string[];
 }
-
-type ThreeOrFour<T> = readonly [T, T, T] | readonly [T, T, T, T];
 
 export const profile = {
   name: "Diganta Singh Panwar",
   role: "Full-Stack Developer",
   intro:
-    "I build web apps with React, Next.js and Node.js, and games in Unity. I’m a Junior Web Developer at Crobstacle, with a B.Tech in Computer Science (2025).",
+    "I build and maintain production web apps with Next.js, Node.js and PostgreSQL, from online shops to lighting design software.",
+  // Shown by search engines and link previews.
+  description:
+    "Full-stack developer at Crobstacle Ventures, based in Dehradun, India. I build and maintain production web apps with Next.js, Node.js, Fastify and PostgreSQL.",
   email: "digantapanwar105@gmail.com",
+  location: "Dehradun, India",
+  availability: "TODO: Availability, such as open to full-time roles",
   siteUrl: "https://diganta-portfolio.vercel.app",
   resumeUrl: "/Diganta-singh-panwar-resume.pdf",
   githubUrl: "https://github.com/digantaa",
-  linkedinUrl: "https://www.linkedin.com/in/diganta-singh-panwar-0011171a1/",
+  linkedinUrl: "https://www.linkedin.com/in/diganta-panwar-0011171a1",
+  // Web3Forms keys are public by design: this one only says whose inbox gets the message.
+  web3formsKey: "5d83d972-12d3-4520-b21b-3f47f5c8ad9d",
+  banner: {
+    src: outdoors,
+    alt: "Diganta in glasses and a grey and black jacket, looking out over hills past a tree in red blossom",
+  },
+  portrait: { src: tea, alt: "Diganta smiling and holding up a patterned cup" },
 } as const;
 
-export const featuredProjects: ThreeOrFour<FeaturedProject> = [
-  {
-    slug: "beyond-words",
-    title: "Beyond Words",
-    year: "TODO",
-    summary:
-      "A full-stack web app for speech fluency and stammering support, built around AI speech recognition.",
-    role: "TODO: Your part in it, such as solo build or frontend in a team of 3",
-    status: "TODO",
-    stack: ["Next.js", "FastAPI", "Groq Whisper", "Prisma"],
-    links: { live: "TODO", repo: "TODO" },
-    cover: "TODO",
-    caseStudy: {
-      problem: "TODO: Who is this for, and what was hard for them before it existed?",
-      decisions: [
-        {
-          choice: "TODO: Why Groq Whisper for the speech recognition?",
-          why: "TODO: What it did better than the options you turned down",
-        },
-        {
-          choice: "TODO: Why a separate FastAPI service next to Next.js?",
-          why: "TODO: What that split made easier",
-        },
-      ],
-      outcome: "TODO: What works today, and what doesn’t yet?",
+export const about = {
+  bio: [
+    "I’m a full-stack developer at Crobstacle Ventures, based in Dehradun. I started there as an intern in February 2026 and moved into my current role that August.",
+    "I work on both sides of production web apps: Next.js in front, Node.js, Express and Fastify behind, with PostgreSQL and Redis for the data. So far that has meant an online shop for makers in Arnhem Land, a property site in Bangalore, lighting design software and websites for educators.",
+    "In my own time I build Beyond Words, a place for adults who stammer or lisp to practise speaking.",
+  ],
+  focus: [
+    {
+      icon: "web",
+      title: "Frontend and backend",
+      detail:
+        "Features from the interface through to the API and the database, and the production issues that follow.",
     },
+    {
+      icon: "cms",
+      title: "CMS and migrations",
+      detail: "Payload CMS and Strapi, including moving Crobstacle’s own website off WordPress.",
+    },
+    {
+      icon: "launch",
+      title: "Payments, SEO and launch",
+      detail:
+        "Stripe payments, chatbots and search improvements, deployed on DigitalOcean, Railway and Vercel.",
+    },
+  ],
+  stack: [
+    {
+      domain: "Frontend",
+      items: [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "React Native",
+        "Tailwind CSS",
+        "HTML5",
+        "CSS3",
+      ],
+    },
+    {
+      domain: "Backend & Data",
+      items: [
+        "Node.js",
+        "Express",
+        "Fastify",
+        "REST APIs",
+        "JWT",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+      ],
+    },
+    { domain: "CMS & Payments", items: ["Payload CMS", "Strapi", "Stripe", "SEO"] },
+    {
+      domain: "Cloud & Tools",
+      items: [
+        "DigitalOcean",
+        "Railway",
+        "Vercel",
+        "Royal Clouds",
+        "Cloudflare",
+        "Git",
+        "GitHub",
+        "Postman",
+        "Unity",
+      ],
+    },
+  ],
+} as const;
+
+const crobstacle = "Crobstacle Ventures";
+
+export const projects: readonly Project[] = [
+  {
+    slug: "made-in-arnhem-land",
+    title: "Made in Arnhem Land",
+    category: "professional",
+    featured: true,
+    summary:
+      "An international online shop for products from Indigenous communities in Arnhem Land, Australia.",
+    role: "Full-stack development",
+    company: crobstacle,
+    stack: ["Next.js", "Fastify", "PostgreSQL", "Stripe"],
+    sites: [{ label: "Visit the site", href: "https://madeinarnhemland.com.au/" }],
+    note: "The site currently asks visitors for a password.",
+    logos: [{ src: arnhemLogo, on: "light" }],
+    cover: { src: arnhemCover, alt: "The Made in Arnhem Land entry page, beside a red rock coast" },
+    contributions: [
+      "Worked across the frontend, the backend and the admin dashboard.",
+      "Built application features and worked on the Stripe payment integration.",
+      "Contributed to search engine improvements.",
+    ],
+  },
+  {
+    slug: "alya",
+    title: "ALYA",
+    category: "professional",
+    featured: true,
+    summary:
+      "A lighting design platform that automates work usually done in AutoCAD, DIALux, Relux and SketchUp.",
+    role: "Full-stack development",
+    company: crobstacle,
+    stack: ["Next.js", "Fastify", "Express", "PostgreSQL", "Redis"],
+    sites: [{ label: "Visit the site", href: "https://www.thelightco.ai/" }],
+    logos: [{ src: alyaLogo, on: "dark" }],
+    cover: { src: alyaCover, alt: "The ALYA home page, in black and gold" },
+    contributions: [
+      "Working across the frontend and the backend.",
+      "Integrating APIs and building database functionality.",
+    ],
+  },
+  {
+    slug: "dreams-realty",
+    title: "Dreams Realty",
+    category: "professional",
+    summary: "A property website for buying and renting homes in Bangalore.",
+    role: "Maintenance and features",
+    company: crobstacle,
+    stack: ["Next.js", "Strapi"],
+    sites: [{ label: "Visit the site", href: "https://www.dreamsrealty.co.in/" }],
+    logos: [{ src: dreamsRealtyLogo, on: "light" }],
+    cover: { src: dreamsRealtyCover, alt: "The Dreams Realty home page, with a property search" },
+    contributions: [
+      "Maintained the Next.js frontend and the Strapi backend, including a local CMS setup.",
+      "Integrated a chatbot widget.",
+      "Resolved issues and made ongoing improvements to the site.",
+    ],
+  },
+  {
+    slug: "crobstacle-website",
+    title: "Crobstacle",
+    category: "professional",
+    summary: "The company’s official website, moved from WordPress to a custom-built platform.",
+    role: "Migration and frontend",
+    company: crobstacle,
+    stack: ["Next.js", "Payload CMS"],
+    sites: [{ label: "Visit the site", href: "https://crobstacle.com" }],
+    logos: [{ src: crobstacleLogo, on: "light" }],
+    cover: { src: crobstacleCover, alt: "The Crobstacle home page, with a view of Earth at night" },
+    contributions: [
+      "Contributed to the migration from WordPress.",
+      "Worked on the frontend in Next.js.",
+      "Worked on content management with Payload CMS.",
+    ],
+  },
+  {
+    slug: "ashwamedha-designs",
+    title: "Ashwamedha Designs",
+    category: "professional",
+    summary: "A redesigned website for an architectural lighting design company.",
+    role: "Frontend and SEO",
+    company: crobstacle,
+    stack: ["Next.js", "SEO"],
+    sites: [{ label: "Visit the site", href: "https://ashwamedhadesigns.com/" }],
+    logos: [{ src: ashwamedhaLogo, on: "light" }],
+    cover: { src: ashwamedhaCover, alt: "The Ashwamedha home page, showing a villa at dusk" },
+    contributions: [
+      "Contributed to revamping the existing site around the company’s lighting design services.",
+      "Worked on frontend improvements and responsive layouts.",
+      "Worked on search engine optimisation.",
+    ],
+  },
+  {
+    slug: "rich-learning",
+    title: "Rich Learning websites",
+    category: "professional",
+    summary:
+      "Three educational and organisational websites: Rich Learning, Rich Learning International and Rich Melheim.",
+    role: "Frontend development",
+    company: crobstacle,
+    stack: ["Frontend", "UI"],
+    sites: [
+      { label: "Rich Learning", href: "https://richlearning.com/" },
+      { label: "Rich Learning International", href: "https://richlearninginternational.org/" },
+      { label: "Rich Melheim", href: "https://richmelheim.com/home/" },
+    ],
+    logos: [
+      { src: richLearningLogo, on: "light" },
+      { src: richInternationalLogo, on: "dark" },
+      { src: richMelheimLogo, on: "dark" },
+    ],
+    cover: {
+      src: richLearningCover,
+      alt: "The Rich Learning home page, with a blue alien character",
+    },
+    contributions: [
+      "Contributed to UI development and frontend improvements across all three sites.",
+    ],
   },
   {
     slug: "city-of-six-towers",
     title: "City of Six Towers",
-    year: "TODO",
-    summary: "A 2.5D educational adventure game built in Unity.",
-    role: "TODO: Your part in it, such as solo build or gameplay programming",
-    status: "TODO",
-    stack: ["Unity", "Ludo.ai"],
-    links: { live: "TODO", repo: "TODO" },
-    cover: "TODO",
-    caseStudy: {
-      problem: "TODO: What does the game teach, and to whom?",
-      decisions: [
-        {
-          choice: "TODO: Why 2.5D?",
-          why: "TODO: What it gave you over plain 2D or full 3D",
-        },
-        {
-          choice: "TODO: What does Ludo.ai do in this project?",
-          why: "TODO: Why use it for that",
-        },
-      ],
-      outcome: "TODO: What can someone play today?",
+    category: "professional",
+    summary: "A Unity learning game set in Rich Learning’s fantasy world.",
+    role: "Game asset research",
+    company: crobstacle,
+    stack: ["Unity"],
+    sites: [{ label: "See the game’s page", href: "https://richlearning.com/city-of-six-towers" }],
+    logos: [{ src: richLearningLogo, on: "light" }],
+    cover: { src: cityCover, alt: "The City of Six Towers page, showing six glowing towers" },
+    contributions: [
+      "Researched, sourced and organised assets for use in the Unity game environment.",
+    ],
+  },
+  {
+    slug: "beyond-words",
+    title: "Beyond Words",
+    category: "personal",
+    featured: true,
+    summary:
+      "A speech practice platform for adults who stammer or lisp, to help with fluency and pronunciation.",
+    role: "Personal project",
+    stack: ["Next.js", "FastAPI", "Groq Whisper", "Prisma"],
+    sites: [{ label: "Visit the site", href: "https://beyond-words-self.vercel.app/" }],
+    logos: [{ src: beyondWordsLogo, on: "light" }],
+    cover: {
+      src: beyondWordsCover,
+      alt: "The Beyond Words home page, with a word of the day card",
     },
+    contributions: [
+      "Developed the platform as a personal project.",
+      "Designed structured exercises and learning activities for regular practice and more confident speaking.",
+    ],
   },
   {
     slug: "collaborative-notes",
     title: "Collaborative Notes",
+    category: "personal",
     year: 2025,
     summary: "A shared notepad where everyone with the link edits the same note live.",
     role: "Solo build",
-    status: "TODO",
     stack: ["React", "Socket.IO", "Express", "MongoDB"],
-    links: { live: "TODO", repo: "TODO" },
+    sites: [
+      { label: "Live site", href: "TODO" },
+      { label: "Code", href: "TODO" },
+    ],
+    logos: [],
     cover: "TODO",
     caseStudy: {
       problem:
@@ -247,34 +473,38 @@ export const archiveProjects: readonly ArchiveProject[] = [
 export const experience: readonly ExperienceEntry[] = [
   {
     kind: "work",
-    org: "Crobstacle",
-    role: "Junior Web Developer",
-    period: "TODO: Dates",
-    stack: ["MERN", "PERN", "Next.js", "React Native", "Unity"],
+    org: "Crobstacle Ventures",
+    role: "Full-Stack Developer",
+    period: "Aug 2026–Present",
     points: [
-      "TODO: Something you shipped, and what changed because of it",
-      "TODO: A second example",
+      "Develop and maintain production web apps with Next.js, Node.js, Express, Fastify, PostgreSQL and Redis.",
+      "Build features, integrate APIs, manage databases and resolve production issues.",
+      "Contribute to client projects in international e-commerce, real estate and lighting design software.",
+      "Handle website migrations, SEO, chatbot integrations and content in Payload CMS and Strapi.",
+      "Deploy and host on DigitalOcean, Railway and Vercel.",
     ],
   },
   {
     kind: "work",
-    org: "CodSoft",
-    role: "Web Development Intern",
-    period: "Jul–Aug 2023",
+    org: "Crobstacle Ventures",
+    role: "Full-Stack Developer Intern",
+    period: "Feb–Jul 2026",
     points: [
-      "Built three small programs: a number-guessing game, a word counter and an ATM interface.",
+      "Developed and maintained web apps with Next.js, React Native, Node.js, Payload CMS and MongoDB.",
+      "Built responsive interfaces, integrated backend APIs and fixed application issues.",
+      "Worked on client projects, including e-commerce platforms and educational websites.",
+      "Researched and collected assets for the Unity game City of Six Towers.",
     ],
   },
   {
     kind: "education",
     org: "Shivalik College of Engineering",
-    role: "B.Tech, Computer Science",
-    period: "2025",
+    role: "B.Tech, Computer Science and Engineering",
+    period: "2021–2025",
   },
   {
     kind: "education",
     org: "Government Polytechnic Dehradun",
     role: "Diploma, Information Technology",
-    period: "2022",
   },
 ];

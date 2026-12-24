@@ -1,31 +1,38 @@
+import { Github, Linkedin } from "lucide-react";
 import { profile } from "@/data/portfolio";
-
-const sections = [
-  { href: "#work", label: "Work" },
-  { href: "#archive", label: "Archive" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
-];
-
-const linkClass =
-  "my-2 block py-2 transition-[color] duration-150 ease-out hover:text-accent active:text-accent";
+import { NavLinks } from "./NavLinks";
+import { SectionLink } from "./SectionLink";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
   return (
-    <header className="reveal mx-auto max-w-4xl px-5 sm:px-8">
-      <nav aria-label="Main" className="flex justify-between border-b text-base">
-        <ul className="flex gap-x-3 min-[22.5rem]:gap-x-5 sm:gap-x-7">
-          {sections.map(({ href, label }) => (
-            <li key={href}>
-              <a href={href} className={linkClass}>
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a href={profile.resumeUrl} className={`${linkClass} max-sm:hidden`}>
-          Résumé
-        </a>
+    <header className="sticky top-0 z-20 border-b bg-paper/85 backdrop-blur-md">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-x-3 px-4 text-[0.9375rem] sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+      >
+        <SectionLink
+          href="/#top" // a plain "/" would jump instead of scrolling
+          className="justify-self-start text-lg font-bold tracking-tight transition-opacity duration-150 ease-out hover:opacity-70 max-md:hidden"
+        >
+          {profile.name}
+        </SectionLink>
+        <NavLinks />
+        <div className="flex items-center gap-x-1 justify-self-end">
+          <ThemeToggle />
+          <a href={profile.githubUrl} aria-label="GitHub" className="icon-btn max-sm:hidden">
+            <Github aria-hidden="true" className="size-[1.125rem]" />
+          </a>
+          <a href={profile.linkedinUrl} aria-label="LinkedIn" className="icon-btn max-sm:hidden">
+            <Linkedin aria-hidden="true" className="size-[1.125rem]" />
+          </a>
+          <a
+            href={profile.resumeUrl}
+            className="btn btn-outline ml-2 px-4 py-1 text-[0.9375rem] max-sm:hidden"
+          >
+            Résumé
+          </a>
+        </div>
       </nav>
     </header>
   );
