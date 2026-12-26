@@ -149,10 +149,12 @@ export function Cover({
   cover,
   sizes,
   decorative = false,
+  priority = false,
 }: {
   cover: Project["cover"];
   sizes: string;
   decorative?: boolean;
+  priority?: boolean; // in view when the page opens, so load it first
 }) {
   if (isTodo(cover)) {
     return (
@@ -167,6 +169,7 @@ export function Cover({
       src={cover.src}
       alt={decorative ? "" : cover.alt}
       sizes={sizes}
+      priority={priority}
       className="aspect-[16/10] w-full bg-paper object-cover object-top"
     />
   );

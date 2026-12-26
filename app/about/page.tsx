@@ -1,9 +1,10 @@
-import { AppWindow, CreditCard, Database, FileText, UserRound } from "lucide-react";
+import { AppWindow, CreditCard, Database, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Experience } from "@/app/components/Experience";
 import { SectionLink } from "@/app/components/SectionLink";
 import { Badge, IconTile, Pills } from "@/app/components/shared";
+import { WaveReveal } from "@/app/components/WaveReveal";
 import { about, profile } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -26,9 +27,9 @@ export default function AboutPage() {
             alt={profile.portrait.alt}
             priority
             sizes="(min-width: 64rem) 24rem, (min-width: 48rem) 40vw, 100vw"
-            className="reveal aspect-[4/5] w-full rounded-2xl border object-cover object-[50%_45%] max-md:mx-auto max-md:max-w-sm"
+            className="reveal [--from:1] aspect-[4/5] w-full rounded-2xl border object-cover object-[50%_45%] max-md:mx-auto max-md:max-w-sm"
           />
-          <div className="reveal [--step:1]">
+          <div className="reveal [--from:1]">
             <Badge icon={UserRound}>About</Badge>
             <h1
               id="about-heading"
@@ -42,12 +43,11 @@ export default function AboutPage() {
               ))}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={profile.resumeUrl} className="btn btn-solid px-6 py-2.5">
-                <FileText aria-hidden="true" className="size-4" />
-                Résumé
+              <a href={profile.resumeUrl} className="btn-wave">
+                <WaveReveal>Resume</WaveReveal>
               </a>
-              <SectionLink href="/#contact" className="btn btn-outline px-6 py-2.5">
-                Get in touch
+              <SectionLink href="/#contact" className="btn-wave">
+                <WaveReveal>Get in touch</WaveReveal>
               </SectionLink>
             </div>
           </div>

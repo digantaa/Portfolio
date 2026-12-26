@@ -1,7 +1,8 @@
-import { ArrowRight, Code2 } from "lucide-react";
+import { Code2 } from "lucide-react";
 import Link from "next/link";
 import { projects } from "@/data/portfolio";
-import { ProjectCard } from "./ProjectCard";
+import { ArrowFill } from "./ArrowFill";
+import { HoverCard } from "./HoverCard";
 import { Section, SectionHeading } from "./shared";
 
 export function SelectedWork() {
@@ -12,15 +13,18 @@ export function SelectedWork() {
         {projects
           .filter(({ featured }) => featured)
           .map((project) => (
-            <li key={project.slug}>
-              <ProjectCard project={project} />
+            // Two columns leave the last of three alone, so it takes the whole row.
+            <li
+              key={project.slug}
+              className="sm:max-lg:last:odd:col-span-2 sm:max-lg:last:odd:[--card:3/2] sm:max-lg:last:odd:[--photo:2/1]"
+            >
+              <HoverCard project={project} />
             </li>
           ))}
       </ul>
       <p className="mt-10 text-center">
-        <Link href="/projects" className="btn btn-outline px-6 py-2.5">
-          All projects
-          <ArrowRight aria-hidden="true" className="size-4" />
+        <Link href="/projects" className="btn-fill">
+          <ArrowFill>All projects</ArrowFill>
         </Link>
       </p>
     </Section>

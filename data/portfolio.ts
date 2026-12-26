@@ -69,7 +69,8 @@ export interface Project {
   sites: { label: string; href: Url | Todo }[];
   note?: string; // anything a visitor should know before opening the site
   logos: Logo[];
-  cover: { src: StaticImageData; alt: string } | Todo;
+  // focus: the side to keep when the home page crops it to a tall card. The middle, unless set.
+  cover: { src: StaticImageData; alt: string; focus?: "left" } | Todo;
   contributions?: string[]; // what you did, from the résumé
   caseStudy?: {
     problem: string;
@@ -205,7 +206,11 @@ export const projects: readonly Project[] = [
     sites: [{ label: "Visit the site", href: "https://madeinarnhemland.com.au/" }],
     note: "The site currently asks visitors for a password.",
     logos: [{ src: arnhemLogo, on: "light" }],
-    cover: { src: arnhemCover, alt: "The Made in Arnhem Land entry page, beside a red rock coast" },
+    cover: {
+      src: arnhemCover,
+      alt: "The Made in Arnhem Land entry page, beside a red rock coast",
+      focus: "left",
+    },
     contributions: [
       "Worked across the frontend, the backend and the admin dashboard.",
       "Built application features and worked on the Stripe payment integration.",
@@ -337,6 +342,7 @@ export const projects: readonly Project[] = [
     cover: {
       src: beyondWordsCover,
       alt: "The Beyond Words home page, with a word of the day card",
+      focus: "left",
     },
     contributions: [
       "Developed the platform as a personal project.",

@@ -2,7 +2,9 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { experience, profile } from "@/data/portfolio";
+import { ArrowFill } from "./ArrowFill";
 import { SectionLink } from "./SectionLink";
+import { WaveReveal } from "./WaveReveal";
 
 const job = experience.find(({ kind }) => kind === "work");
 
@@ -29,28 +31,28 @@ export function Hero() {
           )}
           <h1
             id="name"
-            className="reveal fade-text mt-6 bg-linear-to-b from-40% pb-3 text-5xl leading-[0.98] font-bold tracking-tighter text-balance [--step:1] sm:text-7xl"
+            className="reveal [--from:1] fade-text mt-6 bg-linear-to-b from-40% pb-3 text-5xl leading-[0.98] font-bold tracking-tighter text-balance [--step:1] sm:text-7xl"
           >
             {profile.name}
           </h1>
           <p className="reveal mt-3 text-xl font-medium text-muted [--step:2] sm:text-2xl">
             {profile.role}
           </p>
-          <p className="reveal mt-5 max-w-[34rem] text-lg text-pretty [--step:2]">
+          <p className="reveal [--from:1] mt-5 max-w-[34rem] text-lg text-pretty [--step:2]">
             {profile.intro}
           </p>
           <div className="reveal mt-8 flex flex-wrap justify-center gap-3 [--step:3]">
-            <Link href="/projects" className="btn btn-solid px-6 py-2.5 sm:px-8 sm:py-3">
-              See my work
+            <Link href="/projects" className="btn-fill">
+              <ArrowFill>See my work</ArrowFill>
             </Link>
-            <SectionLink href="#contact" className="btn btn-outline px-6 py-2.5 sm:px-8 sm:py-3">
-              Get in touch
+            <SectionLink href="#contact" className="btn-wave">
+              <WaveReveal>Get in touch</WaveReveal>
             </SectionLink>
           </div>
           {/* The header has no room for these on a phone. */}
           <div className="reveal mt-5 flex gap-x-6 [--step:3] sm:hidden">
             <a href={profile.resumeUrl} className="link py-2">
-              Résumé
+              Resume
             </a>
             <a href={profile.githubUrl} className="link py-2">
               GitHub
@@ -64,8 +66,8 @@ export function Hero() {
           src={profile.banner.src}
           alt={profile.banner.alt}
           priority
-          sizes="(min-width: 72rem) 30rem, (min-width: 64rem) 42vw, 28rem"
-          className="reveal aspect-[4/5] w-full rounded-2xl border object-cover object-[38%_50%] [--step:2] max-lg:mx-auto max-lg:max-w-md lg:order-1 lg:max-h-[calc(100svh-10rem)]"
+          sizes="(min-width: 72rem) 30rem, (min-width: 64rem) 42vw, (min-width: 31rem) 28rem, calc(100vw - 2.5rem)"
+          className="reveal aspect-[4/5] w-full rounded-2xl border object-cover object-[38%_50%] [--from:1] max-lg:mx-auto max-lg:max-w-md lg:order-1 lg:max-h-[calc(100svh-10rem)]"
         />
       </div>
     </section>

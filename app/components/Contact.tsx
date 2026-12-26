@@ -24,7 +24,7 @@ const links = [
     href: `mailto:${profile.email}`,
     icon: Mail,
   },
-  { label: "Résumé", detail: "PDF", href: profile.resumeUrl, icon: FileText },
+  { label: "Resume", detail: "PDF", href: profile.resumeUrl, icon: FileText },
 ];
 
 export function Contact() {

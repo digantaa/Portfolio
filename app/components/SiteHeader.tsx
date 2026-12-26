@@ -3,6 +3,7 @@ import { profile } from "@/data/portfolio";
 import { NavLinks } from "./NavLinks";
 import { SectionLink } from "./SectionLink";
 import { ThemeToggle } from "./ThemeToggle";
+import { WaveReveal } from "./WaveReveal";
 
 export function SiteHeader() {
   return (
@@ -28,9 +29,9 @@ export function SiteHeader() {
           </a>
           <a
             href={profile.resumeUrl}
-            className="btn btn-outline ml-2 px-4 py-1 text-[0.9375rem] max-sm:hidden"
+            className="btn-wave ml-2 h-9 px-4 text-[0.9375rem] max-sm:hidden"
           >
-            Résumé
+            <WaveReveal>Resume</WaveReveal>
           </a>
         </div>
       </nav>

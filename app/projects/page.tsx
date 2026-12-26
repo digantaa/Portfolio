@@ -40,12 +40,13 @@ export default function ProjectsPage() {
           intro={description}
         />
         <div className="mt-10">
+          <h2 className="sr-only">All projects</h2>
           <ProjectGrid
             tabs={tabs}
-            items={projects.map((project) => ({
+            items={projects.map((project, index) => ({
               slug: project.slug,
               category: project.category,
-              card: <ProjectCard project={project} />,
+              card: <ProjectCard project={project} priority={index === 0} />,
             }))}
           />
         </div>

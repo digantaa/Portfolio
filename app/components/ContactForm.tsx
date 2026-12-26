@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ArrowFill } from "./ArrowFill";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
@@ -55,9 +56,9 @@ export function ContactForm({ accessKey, email }: { accessKey: string; email: st
         <button
           type="submit"
           aria-disabled={status === "sending"}
-          className="btn btn-solid cursor-pointer px-5 py-2.5 aria-disabled:cursor-wait aria-disabled:opacity-70"
+          className="btn-fill cursor-pointer aria-disabled:cursor-wait aria-disabled:opacity-70"
         >
-          {status === "sending" ? "Sending…" : "Send message"}
+          <ArrowFill>{status === "sending" ? "Sending…" : "Send message"}</ArrowFill>
         </button>
         <p role="status">
           {status === "sent" && "Message sent. Thank you."}

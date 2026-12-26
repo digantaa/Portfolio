@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { profile } from "@/data/portfolio";
 import { SectionLink } from "./components/SectionLink";
 import { SiteFooter } from "./components/SiteFooter";
@@ -12,9 +13,12 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+// JetBrains Mono cut down to Western letters in one weight, a third of Google's file.
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-400.woff2",
+  weight: "400",
   preload: false, // first used below the hero
+  adjustFontFallback: false, // the stand-in would be Arial, which isn't monospaced
   variable: "--font-jetbrains-mono",
 });
 

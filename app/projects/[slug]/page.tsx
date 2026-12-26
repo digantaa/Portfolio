@@ -67,12 +67,16 @@ export default async function CaseStudyPage({ params }: Props) {
           <Logos logos={logos} />
           <h1 className="text-4xl font-bold tracking-tighter text-balance sm:text-5xl">{title}</h1>
         </div>
-        <p className="reveal mt-4 max-w-[38rem] text-lg text-pretty text-muted [--step:1] sm:text-xl">
+        <p className="reveal [--from:1] mt-4 max-w-[38rem] text-lg text-pretty text-muted sm:text-xl">
           <Text>{summary}</Text>
         </p>
 
-        <div className="card reveal mt-10 overflow-hidden [--step:2]">
-          <Cover cover={cover} sizes="(min-width: 64rem) 60rem, 100vw" />
+        <div className="card reveal mt-10 overflow-hidden [--from:1]">
+          <Cover
+            cover={cover}
+            priority
+            sizes="(min-width: 64rem) 60rem, (min-width: 40rem) 100vw, calc(100vw - 2.5rem)"
+          />
         </div>
 
         <div className="grid gap-12 py-12 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-14 md:py-16">

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/data/portfolio";
 import { Cover, Logos, Pills, Text } from "./shared";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
   const { slug, title, summary, stack, cover, logos } = project;
 
   return (
@@ -15,7 +15,8 @@ export function ProjectCard({ project }: { project: Project }) {
         <Cover
           cover={cover}
           decorative
-          sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 50vw, 100vw"
+          priority={priority}
+          sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 50vw, calc(100vw - 2.5rem)"
         />
       </div>
       <div className="flex grow flex-col p-5">
