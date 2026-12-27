@@ -31,7 +31,7 @@
 - Text must keep at least 4.5:1 contrast in both themes. That is why `accent` is darker than the `#FF5F00` of the original button.
 
 ## Typography
-- `Instrument Sans` for text, `JetBrains Mono` for dates, stack tags and indices (weight 400 only, from a cut-down file in `app/fonts/`). Never use Inter, Roboto or Space Grotesk.
+- `Instrument Sans` for text, `JetBrains Mono` for dates, stack tags, indices and the detail line of the contact links (weight 400 only, from a cut-down file in `app/fonts/`). Never use Inter, Roboto or Space Grotesk.
 - Headings are bold with tight tracking. Section headings are centred, with a badge above and an optional intro below.
 - The last word of a title may fade from `ink` towards `muted` (`fade-text`). Titles only.
 
@@ -39,6 +39,7 @@
 - Content column: `max-w-5xl` (`wrap`). Running text stays under about 42rem.
 - Cards: `rounded-2xl`, 1px border, `surface` background. Linked cards lift slightly on hover. Selected work on the home page uses `HoverCard` instead, after a Framer card the user chose: the screenshot fills the card with the title on it, then shrinks into a frame on hover to show the summary and stack. On touch screens it is always open and grows with its text. It has no logo, category label or cursor parallax.
 - "Get in touch" and "Resume" buttons, on every page, use `btn-wave` with `WaveReveal`: a white button that a blue wave floods on hover. The other home page buttons use `btn-fill` with `ArrowFill`: a circled arrow that grows to fill the pill. Both follow Framer buttons the user chose, rebuilt because the originals only run in Framer.
+- The contact links (GitHub, LinkedIn, Resume) follow a screenshot the user chose: three cards with 20px corners, each with a bare icon and a small arrow on top, then the name and a detail line. GitHub and LinkedIn use their solid marks, which `lucide-react` doesn't have. Below `md` the cards become compact rows. A thin line separates them from the form. There is no email card, because the form does that job.
 - On the site, write "Resume", without accents.
 - Buttons and filters are pills. Icons come from `lucide-react`, in a `tile` square or beside a label.
 - Pages: `/` (photo banner, selected work, contact), `/about` (portrait, bio, stack, experience), `/projects` (every project, archive) and `/projects/[slug]`.
